@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Binarios grandes
+assets/ffmpeg.exe
+assets/ffmpeg
+!assets/.gitkeep
+
+# Salidas de usuario
+YouTubeAudio/
+*.mp3
+*.wav
+*.flac
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
