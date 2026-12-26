@@ -26,11 +26,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Descargar FFmpeg
+        - name: Descargar FFmpeg
         shell: pwsh
         run: |
           Invoke-WebRequest "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile ffmpeg.zip
           Expand-Archive ffmpeg.zip -DestinationPath ffmpeg_tmp -Force
+          New-Item -ItemType Directory -Path assets -Force | Out-Null
           $exe = Get-ChildItem -Recurse ffmpeg_tmp -Filter ffmpeg.exe | Select-Object -First 1
           Copy-Item $exe.FullName assets/ffmpeg.exe -Force
 
